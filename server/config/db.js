@@ -2,8 +2,16 @@ const dns = require('dns');
 const mongoose = require('mongoose');
 
 let memoryServer = null;
+let connectPromise = null;
 
 async function connectDB() {
+  if (mongoose.connection.readyState === 1) {
+    return;
+  }
+  if (connectPromise) {
+    return connectPromise;
+  }
+
   let uri = process.env.MONGODB_URI;
 
   if (process.env.USE_MEMORY_DB === 'true') {
@@ -28,11 +36,21 @@ async function connectDB() {
   }
 
   mongoose.set('strictQuery', true);
-  await mongoose.connect(uri);
-  console.log(`[DB] Connected to MongoDB: ${mongoose.connection.name}`);
+  connectPromise = mongoose
+    .connect(uri)
+    .then(() => {
+      console.log(`[DB] Connected to MongoDB: ${mongoose.connection.name}`);
+    })
+    .catch((err) => {
+      connectPromise = null;
+      throw err;
+    });
+
+  return connectPromise;
 }
 
 async function disconnectDB() {
+  connectPromise = null;
   await mongoose.disconnect();
   if (memoryServer) {
     await memoryServer.stop();

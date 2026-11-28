@@ -5,7 +5,7 @@ const multer = require('multer');
 const { cloudinary, isCloudinaryConfigured } = require('../config/cloudinary');
 
 const uploadsDir = path.join(__dirname, '..', 'uploads');
-if (!fs.existsSync(uploadsDir)) {
+if (!process.env.VERCEL && !fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir, { recursive: true });
 }
 
@@ -47,6 +47,14 @@ async function saveUploadedImage(file, folder = 'ghar-ka-khana') {
       );
       stream.end(file.buffer);
     });
+  }
+
+  if (process.env.VERCEL) {
+    const err = new Error(
+      'Image file uploads on Vercel require Cloudinary credentials (CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET), or you can paste an image URL.'
+    );
+    err.statusCode = 400;
+    throw err;
   }
 
   // Safe local storage fallback when Cloudinary credentials are not configured
