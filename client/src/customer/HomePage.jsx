@@ -62,7 +62,7 @@ export default function HomePage() {
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E6DACB] text-xs font-semibold text-[#5C4033] shadow-2xs">
               <Sparkles className="w-3.5 h-3.5 text-[#C86D44]" />
-              {t('home.badge')} {settings?.apartmentName || t('nav.apartmentKitchen')}
+              {t('home.badge')}
             </div>
 
             <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-[#3E2A20] leading-[1.12] tracking-tight">

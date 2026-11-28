@@ -18,7 +18,7 @@ export const translations = {
     'nav.apartmentKitchen': 'Apartment Home Kitchen',
 
     // Home Page
-    'home.badge': 'Homemade in Small Batches • For',
+    'home.badge': 'Homemade in Small Batches',
     'home.heroTitleSuffix': "Freshly Cooked With A Mother's Care",
     'home.orderNow': 'Order Now',
     'home.trackOrder': 'Track Your Order',
@@ -202,7 +202,7 @@ export const translations = {
     'nav.apartmentKitchen': 'अपार्टमेंट होम किचन',
 
     // Home Page
-    'home.badge': 'छोटे बैच में घर पर बना • सेवा क्षेत्र:',
+    'home.badge': 'छोटे बैच में घर पर ताज़ा बना',
     'home.heroTitleSuffix': 'माँ के हाथों का ताज़ा व शुद्ध स्वाद',
     'home.orderNow': 'अभी ऑर्डर करें',
     'home.trackOrder': 'ऑर्डर ट्रैक करें',
