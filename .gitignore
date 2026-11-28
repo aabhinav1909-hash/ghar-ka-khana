@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment
+.env
+.env.local
+server/.env
+client/.env
+
+# Builds
+client/dist/
+client/build/
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Uploads (keep folder, ignore user uploaded test files)
+server/uploads/*
+!server/uploads/.gitkeep
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
