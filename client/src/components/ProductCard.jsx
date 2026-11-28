@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom';
 import { Clock, ShoppingBag, Sparkles } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useLanguage } from '../context/LanguageContext';
 import { resolveImageUrl } from '../services/api';
 import { FALLBACK_FOOD_IMG, formatCurrency } from '../utils/formatters';
 
 export default function ProductCard({ product }) {
   const { addItem } = useCart();
+  const { t } = useLanguage();
 
   const isUnavailable =
     !product.isAvailable || !product.orderingEnabled || product.isSoldOut;
@@ -29,13 +31,13 @@ export default function ProductCard({ product }) {
           {product.featured && !isUnavailable && (
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#3E2A20]/90 text-[#FAF7F2] backdrop-blur-sm">
               <Sparkles className="w-3 h-3 text-[#F2B880]" />
-              Featured
+              {t('prod.featured')}
             </span>
           )}
           {product.advanceOrderRequired && (
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100/95 text-amber-900 border border-amber-200">
               <Clock className="w-3 h-3" />
-              {product.advanceOrderDays || 1}d Advance
+              {product.advanceOrderDays || 1}d {t('prod.advance')}
             </span>
           )}
         </div>
@@ -43,7 +45,7 @@ export default function ProductCard({ product }) {
         {isUnavailable && (
           <div className="absolute inset-0 bg-[#3E2A20]/45 flex items-center justify-center">
             <span className="px-3.5 py-1.5 rounded-full bg-white text-[#3E2A20] text-xs font-bold tracking-wide uppercase shadow">
-              {product.isSoldOut ? 'Sold Out' : 'Currently Unavailable'}
+              {product.isSoldOut ? t('prod.soldOut') : t('prod.unavailable')}
             </span>
           </div>
         )}
@@ -55,7 +57,7 @@ export default function ProductCard({ product }) {
             {product.category}
           </span>
           <span className="text-xs text-[#6E5649]">
-            {product.isAvailable && !product.isSoldOut ? 'Fresh Batch' : 'Paused'}
+            {product.isAvailable && !product.isSoldOut ? t('prod.freshBatch') : t('prod.paused')}
           </span>
         </div>
 
@@ -87,7 +89,7 @@ export default function ProductCard({ product }) {
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed bg-[#C86D44] hover:bg-[#A95430] text-white"
           >
             <ShoppingBag className="w-4 h-4" />
-            <span>Add</span>
+            <span>{t('prod.add')}</span>
           </button>
         </div>
       </div>

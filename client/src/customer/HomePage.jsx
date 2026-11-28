@@ -14,11 +14,13 @@ import {
 } from 'lucide-react';
 import api from '../services/api';
 import { useSettings } from '../context/SettingsContext';
+import { useLanguage } from '../context/LanguageContext';
 import ProductCard from '../components/ProductCard';
 import { buildTelUrl, buildWhatsAppUrl } from '../utils/formatters';
 
 export default function HomePage() {
   const { settings } = useSettings();
+  const { t } = useLanguage();
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -60,11 +62,11 @@ export default function HomePage() {
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E6DACB] text-xs font-semibold text-[#5C4033] shadow-2xs">
               <Sparkles className="w-3.5 h-3.5 text-[#C86D44]" />
-              Homemade in Small Batches • For {settings?.apartmentName || 'Our Apartment Community'}
+              {t('home.badge')} {settings?.apartmentName || t('nav.apartmentKitchen')}
             </div>
 
             <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-[#3E2A20] leading-[1.12] tracking-tight">
-              {businessName}: Freshly Cooked With A Mother&apos;s Care
+              {businessName}: {t('home.heroTitleSuffix')}
             </h1>
 
             <p className="text-base sm:text-lg text-[#5C4033] max-w-2xl leading-relaxed">
@@ -77,14 +79,14 @@ export default function HomePage() {
                 to="/products"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#C86D44] hover:bg-[#A95430] text-white font-semibold text-sm sm:text-base shadow-sm transition-colors"
               >
-                Order Now
+                {t('home.orderNow')}
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/track"
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white hover:bg-[#F2EBE1] text-[#3E2A20] border border-[#E6DACB] font-semibold text-sm sm:text-base transition-colors"
               >
-                Track Your Order
+                {t('home.trackOrder')}
               </Link>
               {whatsappUrl !== '#' && (
                 <a
@@ -94,7 +96,7 @@ export default function HomePage() {
                   className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-[#EBF2EC] hover:bg-[#dbe8dd] text-[#355E3B] font-semibold text-sm sm:text-base transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  WhatsApp Kitchen
+                  {t('home.whatsappKitchen')}
                 </a>
               )}
             </div>
@@ -102,7 +104,7 @@ export default function HomePage() {
             <div className="flex flex-wrap gap-6 pt-3 text-xs sm:text-sm text-[#6E5649]">
               <span className="inline-flex items-center gap-1.5">
                 <Home className="w-4 h-4 text-[#C86D44]" />
-                Personally delivered by us
+                {t('home.personalDelivery')}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="w-4 h-4 text-[#C86D44]" />
@@ -126,10 +128,10 @@ export default function HomePage() {
                 </div>
                 <div>
                   <h3 className="font-display font-semibold text-[#3E2A20]">
-                    100% Home Kitchen • Zero Preservatives
+                    {t('home.kitchenCardTitle')}
                   </h3>
                   <p className="text-xs sm:text-sm text-[#6E5649] mt-0.5">
-                    Every box is prepared fresh to order in small batches and brought straight to your doorstep or ready for neighborly pickup.
+                    {t('home.kitchenCardDesc')}
                   </p>
                 </div>
               </div>
@@ -144,17 +146,17 @@ export default function HomePage() {
           <div className="flex items-center justify-between gap-4 mb-5">
             <div>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#3E2A20]">
-                Browse by Category
+                {t('home.browseCategory')}
               </h2>
               <p className="text-sm text-[#6E5649] mt-1">
-                Homemade treats, everyday tiffins, and festive sweets.
+                {t('home.browseCategorySub')}
               </p>
             </div>
             <Link
               to="/products"
               className="text-sm font-semibold text-[#C86D44] hover:underline shrink-0"
             >
-              View Full Menu →
+              {t('home.viewFullMenu')}
             </Link>
           </div>
           <div className="flex flex-wrap gap-2.5">
@@ -176,17 +178,17 @@ export default function HomePage() {
         <div className="flex items-end justify-between gap-4 mb-6">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-[#C86D44]">
-              Handpicked From Our Kitchen
+              {t('home.handpicked')}
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#3E2A20] mt-1">
-              Featured Specials
+              {t('home.featuredSpecials')}
             </h2>
           </div>
           <Link
             to="/products"
             className="text-sm font-semibold text-[#C86D44] hover:underline"
           >
-            See All →
+            {t('home.seeAll')}
           </Link>
         </div>
 
@@ -217,13 +219,13 @@ export default function HomePage() {
         <div className="bg-[#F2EBE1]/80 border border-[#E6DACB] rounded-3xl p-6 sm:p-10">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-[#C86D44]">
-              Simple & Neighborly
+              {t('home.howTag')}
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#3E2A20] mt-1">
-              How Ordering Works
+              {t('home.howTitle')}
             </h2>
             <p className="text-sm text-[#6E5649] mt-2">
-              No complicated apps or delivery middlemen — just freshly cooked food from our flat to yours.
+              {t('home.howSub')}
             </p>
           </div>
 
@@ -233,10 +235,10 @@ export default function HomePage() {
                 <CalendarClock className="w-6 h-6" />
               </div>
               <h3 className="font-display text-lg font-semibold text-[#3E2A20]">
-                1. Pick Dishes & Date
+                {t('home.step1Title')}
               </h3>
               <p className="text-sm text-[#6E5649] mt-2 leading-relaxed">
-                Browse today&apos;s fresh items or pre-order special bakes &amp; sweets 1–2 days in advance. No account creation needed!
+                {t('home.step1Desc')}
               </p>
             </div>
 
@@ -245,10 +247,10 @@ export default function HomePage() {
                 <ChefHat className="w-6 h-6" />
               </div>
               <h3 className="font-display text-lg font-semibold text-[#3E2A20]">
-                2. Prepared in Small Batches
+                {t('home.step2Title')}
               </h3>
               <p className="text-sm text-[#6E5649] mt-2 leading-relaxed">
-                Your order is cooked fresh just before your chosen time slot using home-grade ingredients and pure ghee/butter.
+                {t('home.step2Desc')}
               </p>
             </div>
 
@@ -257,10 +259,10 @@ export default function HomePage() {
                 <HeartHandshake className="w-6 h-6" />
               </div>
               <h3 className="font-display text-lg font-semibold text-[#3E2A20]">
-                3. Personal Delivery or Pickup
+                {t('home.step3Title')}
               </h3>
               <p className="text-sm text-[#6E5649] mt-2 leading-relaxed">
-                We personally deliver to your flat within the apartment community, or you can pick up directly from our flat. Pay via UPI or Cash!
+                {t('home.step3Desc')}
               </p>
             </div>
           </div>
@@ -273,17 +275,17 @@ export default function HomePage() {
           <div className="flex items-end justify-between gap-4 mb-6">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[#C86D44]">
-                Community Favorites
+                {t('home.communityFav')}
               </span>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#3E2A20] mt-1">
-                Popular With Neighbors
+                {t('home.popularNeighbors')}
               </h2>
             </div>
             <Link
               to="/products?sort=popular"
               className="text-sm font-semibold text-[#C86D44] hover:underline"
             >
-              Explore All →
+              {t('home.exploreAll')}
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -299,10 +301,12 @@ export default function HomePage() {
         <div className="bg-white border border-[#E6DACB] rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xs">
           <div className="space-y-2">
             <h3 className="font-display text-2xl font-bold text-[#3E2A20]">
-              Have a Custom Request or Party Order?
+              {t('home.customTitle')}
             </h3>
             <p className="text-sm text-[#6E5649] max-w-xl">
-              Serving residents of {settings?.allowedApartments?.join(' & ') || 'our apartment community'}. Reach out directly for festival boxes, kid-friendly tiffins, or dietary adjustments.
+              {t('home.customDesc')}{' '}
+              {settings?.allowedApartments?.join(' & ') || t('nav.apartmentKitchen')}.{' '}
+              {t('home.customDescEnd')}
             </p>
             <div className="flex flex-wrap gap-4 pt-1 text-xs sm:text-sm text-[#5C4033]">
               <span className="inline-flex items-center gap-1.5">

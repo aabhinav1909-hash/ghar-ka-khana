@@ -11,10 +11,12 @@ import {
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useSettings } from '../context/SettingsContext';
+import { useLanguage } from '../context/LanguageContext';
 import { resolveImageUrl } from '../services/api';
 import { FALLBACK_FOOD_IMG, formatCurrency } from '../utils/formatters';
 
 export default function CartPage() {
+  const { t } = useLanguage();
   const {
     items,
     fulfillmentType,
@@ -41,16 +43,16 @@ export default function CartPage() {
           <ShoppingBag className="w-8 h-8" />
         </div>
         <h1 className="font-display text-3xl font-bold text-[#3E2A20]">
-          Your Basket is Empty
+          {t('cart.emptyTitle')}
         </h1>
         <p className="text-sm text-[#6E5649] max-w-md mx-auto">
-          Explore our homemade brownies, snacks, sweets, and fresh home-cooked meals prepared inside our apartment community.
+          {t('cart.emptyDesc')}
         </p>
         <Link
           to="/products"
           className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#C86D44] hover:bg-[#A95430] text-white font-semibold text-sm"
         >
-          Browse Homemade Menu
+          {t('nav.browseMenu')}
           <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
@@ -62,10 +64,10 @@ export default function CartPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-bold text-[#3E2A20]">
-            Your Basket
+            {t('cart.title')}
           </h1>
           <p className="text-sm text-[#6E5649] mt-1">
-            Review items and choose Home Delivery or Self Pickup.
+            {t('cart.subtitle')}
           </p>
         </div>
         <button
@@ -73,7 +75,7 @@ export default function CartPage() {
           onClick={clearCart}
           className="text-xs font-semibold text-rose-700 hover:underline cursor-pointer"
         >
-          Clear Basket
+          {t('cart.clear')}
         </button>
       </div>
 
@@ -162,20 +164,20 @@ export default function CartPage() {
             to="/products"
             className="inline-block text-sm font-semibold text-[#C86D44] hover:underline pt-2"
           >
-            ← Continue Shopping
+            {t('cart.continue')}
           </Link>
         </div>
 
         {/* Summary Card */}
         <div className="lg:col-span-4 bg-white border border-[#E6DACB] rounded-3xl p-6 space-y-5 shadow-xs">
           <h2 className="font-display text-xl font-bold text-[#3E2A20]">
-            Order Summary
+            {t('cart.summary')}
           </h2>
 
           {/* Fulfillment Selector */}
           <div className="space-y-2">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#6E5649]">
-              Receive Order Via
+              {t('cart.receiveVia')}
             </p>
             <div className="grid grid-cols-2 gap-2.5">
               {settings?.deliveryEnabled !== false && (
@@ -189,8 +191,8 @@ export default function CartPage() {
                   }`}
                 >
                   <Truck className="w-4 h-4 mb-1 text-[#C86D44]" />
-                  <p className="text-xs font-bold">Home Delivery</p>
-                  <p className="text-[11px] opacity-80">Personally delivered</p>
+                  <p className="text-xs font-bold">{t('cart.homeDelivery')}</p>
+                  <p className="text-[11px] opacity-80">{t('cart.personallyDelivered')}</p>
                 </button>
               )}
               {settings?.pickupEnabled !== false && (
@@ -204,8 +206,8 @@ export default function CartPage() {
                   }`}
                 >
                   <Home className="w-4 h-4 mb-1 text-[#C86D44]" />
-                  <p className="text-xs font-bold">Self Pickup</p>
-                  <p className="text-[11px] opacity-80">Collect from kitchen</p>
+                  <p className="text-xs font-bold">{t('cart.selfPickup')}</p>
+                  <p className="text-[11px] opacity-80">{t('cart.collectKitchen')}</p>
                 </button>
               )}
             </div>
@@ -213,19 +215,19 @@ export default function CartPage() {
 
           <div className="space-y-2.5 text-sm border-t border-[#F2EBE1] pt-4">
             <div className="flex justify-between text-[#5C4033]">
-              <span>Subtotal</span>
+              <span>{t('cart.subtotal')}</span>
               <span className="font-semibold">{formatCurrency(subtotal)}</span>
             </div>
             <div className="flex justify-between text-[#5C4033]">
               <span>
-                {fulfillmentType === 'delivery' ? 'Community Delivery' : 'Self Pickup'}
+                {fulfillmentType === 'delivery' ? t('cart.homeDelivery') : t('cart.selfPickup')}
               </span>
               <span className="font-semibold">
-                {deliveryFee > 0 ? formatCurrency(deliveryFee) : 'Free'}
+                {deliveryFee > 0 ? formatCurrency(deliveryFee) : t('cart.free')}
               </span>
             </div>
             <div className="flex justify-between text-base font-bold text-[#3E2A20] border-t border-[#F2EBE1] pt-3">
-              <span>Total</span>
+              <span>{t('cart.total')}</span>
               <span className="text-[#C86D44]">{formatCurrency(total)}</span>
             </div>
           </div>
@@ -249,7 +251,7 @@ export default function CartPage() {
             onClick={() => navigate('/checkout')}
             className="w-full py-3.5 rounded-xl bg-[#C86D44] hover:bg-[#A95430] disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
           >
-            Proceed to Checkout
+            {t('cart.proceed')}
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

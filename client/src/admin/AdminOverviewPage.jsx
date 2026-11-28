@@ -30,12 +30,14 @@ import {
   X,
 } from 'lucide-react';
 import api from '../services/api';
+import { useLanguage } from '../context/LanguageContext';
 import { OrderStatusBadge, PaymentStatusBadge } from '../components/StatusBadge';
 import { formatCurrency, formatDateShort } from '../utils/formatters';
 
 const PIE_COLORS = ['#C86D44', '#5E7A61', '#D99B26', '#6E5649'];
 
 export default function AdminOverviewPage() {
+  const { t } = useLanguage();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -154,10 +156,10 @@ export default function AdminOverviewPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3E2A20]">
-            Kitchen Overview
+            {t('admin.overviewTitle')}
           </h1>
           <p className="text-sm text-[#6E5649] mt-0.5">
-            Live summary of today&apos;s cooking, deliveries, pickups, and payments.
+            {t('admin.overviewSub')}
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5">
@@ -165,13 +167,13 @@ export default function AdminOverviewPage() {
             to="/admin/planner"
             className="px-4 py-2 rounded-xl bg-[#C86D44] hover:bg-[#A95430] text-white text-xs sm:text-sm font-semibold"
           >
-            Open Preparation Planner
+            {t('admin.openPlanner')}
           </Link>
           <Link
             to="/admin/deliveries"
             className="px-4 py-2 rounded-xl bg-[#3E2A20] text-white text-xs sm:text-sm font-semibold"
           >
-            Today&apos;s Deliveries
+            {t('admin.todaysDeliveriesBtn')}
           </Link>
         </div>
       </div>

@@ -10,6 +10,7 @@ import {
   Truck,
 } from 'lucide-react';
 import api from '../services/api';
+import { useLanguage } from '../context/LanguageContext';
 import { OrderStatusBadge, PaymentStatusBadge } from '../components/StatusBadge';
 import {
   buildTelUrl,
@@ -19,6 +20,7 @@ import {
 } from '../utils/formatters';
 
 export default function AdminDeliveriesPage() {
+  const { t } = useLanguage();
   const [date, setDate] = useState(todayDateStr());
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -72,7 +74,7 @@ export default function AdminDeliveriesPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3E2A20]">
-            Today&apos;s Deliveries
+            {t('admin.deliveriesTitle')}
           </h1>
           <p className="text-sm text-[#6E5649]">
             Personal door-to-door delivery list sorted by time slot and tower.

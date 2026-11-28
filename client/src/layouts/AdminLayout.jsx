@@ -21,20 +21,22 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useSettings } from '../context/SettingsContext';
+import { useLanguage } from '../context/LanguageContext';
+import LanguageToggle from '../components/LanguageToggle';
 import api from '../services/api';
 
 const NAV_ITEMS = [
-  { to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true },
-  { to: '/admin/orders', label: 'Orders', icon: ShoppingBag, badgeKey: 'newOrders' },
-  { to: '/admin/deliveries', label: "Today's Deliveries", icon: Truck },
-  { to: '/admin/pickups', label: 'Pickup Orders', icon: Home },
-  { to: '/admin/planner', label: 'Preparation Planner', icon: UtensilsCrossed },
-  { to: '/admin/products', label: 'Products', icon: Package },
-  { to: '/admin/customers', label: 'Customers', icon: Users },
-  { to: '/admin/payments', label: 'Payments', icon: CreditCard },
-  { to: '/admin/calendar', label: 'Calendar', icon: CalendarDays },
-  { to: '/admin/reports', label: 'Reports', icon: BarChart3 },
-  { to: '/admin/settings', label: 'Business Settings', icon: Settings },
+  { to: '/admin', labelKey: 'admin.overview', icon: LayoutDashboard, end: true },
+  { to: '/admin/orders', labelKey: 'admin.orders', icon: ShoppingBag, badgeKey: 'newOrders' },
+  { to: '/admin/deliveries', labelKey: 'admin.deliveries', icon: Truck },
+  { to: '/admin/pickups', labelKey: 'admin.pickups', icon: Home },
+  { to: '/admin/planner', labelKey: 'admin.planner', icon: UtensilsCrossed },
+  { to: '/admin/products', labelKey: 'admin.products', icon: Package },
+  { to: '/admin/customers', labelKey: 'admin.customers', icon: Users },
+  { to: '/admin/payments', labelKey: 'admin.payments', icon: CreditCard },
+  { to: '/admin/calendar', labelKey: 'admin.calendar', icon: CalendarDays },
+  { to: '/admin/reports', labelKey: 'admin.reports', icon: BarChart3 },
+  { to: '/admin/settings', labelKey: 'admin.settings', icon: Settings },
 ];
 
 export default function AdminLayout() {
@@ -42,6 +44,7 @@ export default function AdminLayout() {
   const [newOrderCount, setNewOrderCount] = useState(0);
   const { admin, logout } = useAuth();
   const { settings } = useSettings();
+  const { t } = useLanguage();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -85,7 +88,7 @@ export default function AdminLayout() {
             <p className="font-display font-bold text-base text-[#3E2A20] leading-tight">
               {settings?.businessName || 'Ghar Ka Khana'}
             </p>
-            <p className="text-[11px] text-[#6E5649]">Owner Kitchen Panel</p>
+            <p className="text-[11px] text-[#6E5649]">{t('admin.panelTitle')}</p>
           </div>
         </Link>
         <button
@@ -110,7 +113,7 @@ export default function AdminLayout() {
             >
               <span className="flex items-center gap-3">
                 <Icon className="w-4 h-4 shrink-0" />
-                <span>{item.label}</span>
+                <span>{t(item.labelKey)}</span>
               </span>
               {item.badgeKey === 'newOrders' && newOrderCount > 0 && (
                 <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-200 text-amber-950">
@@ -123,13 +126,17 @@ export default function AdminLayout() {
       </nav>
 
       <div className="p-3 border-t border-[#E6DACB] space-y-2">
+        <div className="flex items-center justify-between px-1">
+          <span className="text-[11px] font-semibold text-[#6E5649]">Language / भाषा</span>
+          <LanguageToggle compact />
+        </div>
         <Link
           to="/"
           target="_blank"
           className="flex items-center justify-center gap-2 w-full px-3 py-2 rounded-xl border border-[#E6DACB] text-xs font-semibold text-[#3E2A20] hover:bg-[#F2EBE1]"
         >
           <ExternalLink className="w-3.5 h-3.5" />
-          View Storefront
+          {t('admin.viewStorefront')}
         </Link>
         <div className="flex items-center justify-between px-2 py-1.5">
           <div className="min-w-0">
@@ -183,14 +190,9 @@ export default function AdminLayout() {
           </button>
           <span className="font-display font-bold text-[#3E2A20] flex items-center gap-1.5">
             <ClipboardList className="w-4 h-4 text-[#C86D44]" />
-            Kitchen Admin
+            {t('admin.kitchenAdmin')}
           </span>
-          <Link
-            to="/admin/deliveries"
-            className="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-[#F2EBE1] text-[#3E2A20]"
-          >
-            Deliveries
-          </Link>
+          <LanguageToggle compact />
         </header>
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">

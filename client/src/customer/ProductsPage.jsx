@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, Sparkles, Utensils } from 'lucide-react';
 import api from '../services/api';
+import { useLanguage } from '../context/LanguageContext';
 import ProductCard from '../components/ProductCard';
 
 export default function ProductsPage() {
+  const { t } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -58,13 +60,13 @@ export default function ProductsPage() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-[#C86D44]">
-            Fresh Homemade Menu
+            {t('prod.freshMenu')}
           </span>
           <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#3E2A20] mt-1">
-            All Homemade Dishes
+            {t('prod.allDishes')}
           </h1>
           <p className="text-sm text-[#6E5649] mt-1">
-            Order for today or book ahead for advance-order bakes &amp; sweets.
+            {t('prod.subtitle')}
           </p>
         </div>
 
@@ -76,7 +78,7 @@ export default function ProductsPage() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search dishes, ingredients..."
+              placeholder={t('prod.searchPlaceholder')}
               className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#E6DACB] text-sm focus:outline-none focus:border-[#C86D44]"
             />
           </div>
@@ -88,11 +90,11 @@ export default function ProductsPage() {
               onChange={(e) => setSort(e.target.value)}
               className="pl-10 pr-8 py-2.5 rounded-xl bg-white border border-[#E6DACB] text-sm font-medium text-[#3E2A20] focus:outline-none focus:border-[#C86D44]"
             >
-              <option value="featured">Featured First</option>
-              <option value="popular">Most Popular</option>
-              <option value="price_asc">Price: Low to High</option>
-              <option value="price_desc">Price: High to Low</option>
-              <option value="newest">Newest Added</option>
+              <option value="featured">{t('prod.sortFeatured')}</option>
+              <option value="popular">{t('prod.sortPopular')}</option>
+              <option value="price_asc">{t('prod.sortPriceAsc')}</option>
+              <option value="price_desc">{t('prod.sortPriceDesc')}</option>
+              <option value="newest">{t('prod.sortNewest')}</option>
             </select>
           </div>
         </div>
@@ -113,7 +115,7 @@ export default function ProductsPage() {
                   : 'bg-white border border-[#E6DACB] text-[#5C4033] hover:bg-[#F2EBE1]'
               }`}
             >
-              {cat}
+              {cat === 'All' ? t('prod.all') : cat}
             </button>
           );
         })}
@@ -124,7 +126,7 @@ export default function ProductsPage() {
         <div className="bg-[#F2EBE1]/70 border border-[#E6DACB] rounded-3xl p-5 sm:p-6 space-y-4">
           <div className="flex items-center gap-2 text-[#3E2A20]">
             <Sparkles className="w-4 h-4 text-[#C86D44]" />
-            <h2 className="font-display text-lg font-bold">Kitchen Highlights</h2>
+            <h2 className="font-display text-lg font-bold">{t('prod.highlights')}</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {featuredProducts.map((p) => (
@@ -148,10 +150,10 @@ export default function ProductsPage() {
         <div className="bg-white border border-[#E6DACB] rounded-3xl p-12 text-center space-y-3">
           <Utensils className="w-10 h-10 text-[#C86D44] mx-auto opacity-80" />
           <h3 className="font-display text-xl font-semibold text-[#3E2A20]">
-            No matching dishes found
+            {t('prod.noMatches')}
           </h3>
           <p className="text-sm text-[#6E5649]">
-            Try clearing your search or selecting a different category.
+            {t('prod.noMatchesSub')}
           </p>
           <button
             type="button"
@@ -161,7 +163,7 @@ export default function ProductsPage() {
             }}
             className="px-4 py-2 rounded-xl bg-[#C86D44] text-white text-sm font-semibold cursor-pointer"
           >
-            Reset Filters
+            {t('prod.resetFilters')}
           </button>
         </div>
       ) : (

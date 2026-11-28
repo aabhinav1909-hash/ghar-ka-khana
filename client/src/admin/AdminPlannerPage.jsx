@@ -7,6 +7,7 @@ import {
   UtensilsCrossed,
 } from 'lucide-react';
 import api from '../services/api';
+import { useLanguage } from '../context/LanguageContext';
 import { OrderStatusBadge } from '../components/StatusBadge';
 import {
   formatDateReadable,
@@ -15,6 +16,7 @@ import {
 } from '../utils/formatters';
 
 export default function AdminPlannerPage() {
+  const { t } = useLanguage();
   const [date, setDate] = useState(todayDateStr());
   const [includePlaced, setIncludePlaced] = useState(true);
   const [fulfillmentType, setFulfillmentType] = useState('All');
@@ -90,7 +92,7 @@ export default function AdminPlannerPage() {
       <div className="flex flex-wrap items-center justify-between gap-4 no-print">
         <div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3E2A20]">
-            Daily Preparation Planner
+            {t('admin.plannerTitle')}
           </h1>
           <p className="text-sm text-[#6E5649]">
             Exact total quantities to cook/bake for any date, plus customer-by-customer breakdown.

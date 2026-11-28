@@ -3,9 +3,11 @@ import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { CalendarDays, ChevronLeft, ChevronRight, Lock } from 'lucide-react';
 import api from '../services/api';
+import { useLanguage } from '../context/LanguageContext';
 import { formatCurrency, todayDateStr } from '../utils/formatters';
 
 export default function AdminCalendarPage() {
+  const { t } = useLanguage();
   const [month, setMonth] = useState(todayDateStr().slice(0, 7)); // YYYY-MM
   const [summary, setSummary] = useState(null);
   const [selectedDay, setSelectedDay] = useState(todayDateStr());
@@ -70,7 +72,7 @@ export default function AdminCalendarPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3E2A20]">
-            Order &amp; Holiday Calendar
+            {t('admin.calendarTitle')}
           </h1>
           <p className="text-sm text-[#6E5649]">
             See upcoming order density and mark kitchen holidays when taking a break.

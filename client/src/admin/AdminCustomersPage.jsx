@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { Eye, MessageCircle, Phone, Search, Users, X } from 'lucide-react';
 import api from '../services/api';
+import { useLanguage } from '../context/LanguageContext';
 import { OrderStatusBadge, PaymentStatusBadge } from '../components/StatusBadge';
 import {
   buildTelUrl,
@@ -11,6 +12,7 @@ import {
 } from '../utils/formatters';
 
 export default function AdminCustomersPage() {
+  const { t } = useLanguage();
   const [customers, setCustomers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -46,7 +48,7 @@ export default function AdminCustomersPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3E2A20]">
-          Apartment Residents &amp; Customers
+          {t('admin.customersTitle')}
         </h1>
         <p className="text-sm text-[#6E5649]">
           Automatically recorded whenever a neighbor places an order.

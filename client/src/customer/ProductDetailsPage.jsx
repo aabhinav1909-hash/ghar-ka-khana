@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import api, { resolveImageUrl } from '../services/api';
 import { useCart } from '../context/CartContext';
+import { useLanguage } from '../context/LanguageContext';
 import {
   FALLBACK_FOOD_IMG,
   formatCurrency,
@@ -21,6 +22,7 @@ import {
 export default function ProductDetailsPage() {
   const { id } = useParams();
   const { addItem } = useCart();
+  const { t } = useLanguage();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -88,7 +90,7 @@ export default function ProductDetailsPage() {
         className="inline-flex items-center gap-2 text-sm font-medium text-[#5C4033] hover:text-[#C86D44]"
       >
         <ArrowLeft className="w-4 h-4" />
-        Back to All Dishes
+        {t('prod.backMenu')}
       </Link>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -174,12 +176,11 @@ export default function ProductDetailsPage() {
               <Clock className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
               <div className="text-sm text-amber-950">
                 <p className="font-semibold">
-                  Freshly prepared product – Please place your order at least{' '}
-                  {product.advanceOrderDays || 1} day(s) in advance.
+                  {t('prod.advanceBanner')} {product.advanceOrderDays || 1} {t('prod.daysInAdvance')}
                 </p>
                 {product.earliestAvailableDate && (
                   <p className="text-xs text-amber-800 mt-1">
-                    Earliest available delivery/pickup date:{' '}
+                    {t('prod.earliestDate')}{' '}
                     <strong>{formatDateReadable(product.earliestAvailableDate)}</strong>
                   </p>
                 )}
@@ -189,10 +190,10 @@ export default function ProductDetailsPage() {
             <div className="bg-[#EBF2EC] border border-[#C5DEC8] rounded-2xl p-4 flex items-start gap-3">
               <CalendarCheck className="w-5 h-5 text-[#355E3B] shrink-0 mt-0.5" />
               <div className="text-sm text-[#2F4F34]">
-                <p className="font-semibold">Available for Same-Day / Next-Slot Orders</p>
+                <p className="font-semibold">{t('prod.sameDayBanner')}</p>
                 {product.earliestAvailableDate && (
                   <p className="text-xs mt-0.5">
-                    Earliest date: <strong>{formatDateReadable(product.earliestAvailableDate)}</strong>
+                    {t('prod.earliestDate')} <strong>{formatDateReadable(product.earliestAvailableDate)}</strong>
                   </p>
                 )}
               </div>
@@ -202,13 +203,13 @@ export default function ProductDetailsPage() {
           {/* Prep & Limits Metadata */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
             <div className="bg-white border border-[#E6DACB] rounded-xl p-3.5">
-              <p className="text-xs text-[#6E5649]">Preparation Time</p>
+              <p className="text-xs text-[#6E5649]">{t('prod.prepTime')}</p>
               <p className="font-semibold text-[#3E2A20] mt-0.5">
                 {product.preparationTime || 'Freshly made'}
               </p>
             </div>
             <div className="bg-white border border-[#E6DACB] rounded-xl p-3.5">
-              <p className="text-xs text-[#6E5649]">Order Requirement</p>
+              <p className="text-xs text-[#6E5649]">{t('prod.orderReq')}</p>
               <p className="font-semibold text-[#3E2A20] mt-0.5">
                 Min {minQty} {product.unit || 'unit'}(s)
                 {product.dailyQuantityLimit > 0
@@ -222,7 +223,7 @@ export default function ProductDetailsPage() {
             <div className="bg-[#F2EBE1]/70 border border-[#E6DACB] rounded-2xl p-4">
               <h3 className="text-xs font-bold uppercase tracking-wider text-[#5C4033] flex items-center gap-1.5 mb-1.5">
                 <ChefHat className="w-4 h-4 text-[#C86D44]" />
-                Ingredients &amp; Kitchen Notes
+                {t('prod.ingredients')}
               </h3>
               <p className="text-sm text-[#5C4033]">{product.ingredients}</p>
             </div>
@@ -257,7 +258,7 @@ export default function ProductDetailsPage() {
               className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#C86D44] hover:bg-[#A95430] disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold shadow-sm cursor-pointer transition-colors"
             >
               <ShoppingBag className="w-5 h-5" />
-              Add to Basket • {formatCurrency(product.price * qty)}
+              {t('prod.addToBasket')} • {formatCurrency(product.price * qty)}
             </button>
           </div>
         </div>

@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import api, { resolveImageUrl } from '../services/api';
+import { useLanguage } from '../context/LanguageContext';
 import { OrderStatusBadge, PaymentStatusBadge } from '../components/StatusBadge';
 import {
   PAYMENT_METHOD_LABELS,
@@ -44,6 +45,7 @@ const PAYMENT_STATUS_OPTIONS = [
 ];
 
 export default function AdminOrdersPage() {
+  const { t } = useLanguage();
   const [searchParams] = useSearchParams();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -132,7 +134,7 @@ export default function AdminOrdersPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3E2A20]">
-          Orders Management
+          {t('admin.ordersTitle')}
         </h1>
         <p className="text-sm text-[#6E5649]">
           Accept, prepare, dispatch, and verify payments for all resident orders.

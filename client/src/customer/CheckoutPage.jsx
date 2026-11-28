@@ -15,6 +15,7 @@ import {
 import api from '../services/api';
 import { useCart } from '../context/CartContext';
 import { useSettings } from '../context/SettingsContext';
+import { useLanguage } from '../context/LanguageContext';
 import UpiPaymentBox from '../components/UpiPaymentBox';
 import {
   formatCurrency,
@@ -54,6 +55,7 @@ export default function CheckoutPage() {
     maxAdvanceDays,
   } = useCart();
   const { settings } = useSettings();
+  const { t } = useLanguage();
   const navigate = useNavigate();
 
   const [earliestInfo, setEarliestInfo] = useState({
@@ -259,10 +261,10 @@ export default function CheckoutPage() {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div className="mb-8">
         <h1 className="font-display text-3xl font-bold text-[#3E2A20]">
-          Simple Resident Checkout
+          {t('checkout.title')}
         </h1>
         <p className="text-sm text-[#6E5649] mt-1">
-          No account or password needed — just tell us where in the community to bring your order.
+          {t('checkout.subtitle')}
         </p>
       </div>
 
@@ -275,7 +277,7 @@ export default function CheckoutPage() {
           {/* 1. Fulfillment Mode */}
           <div className="bg-white border border-[#E6DACB] rounded-2xl p-5 sm:p-6 space-y-4">
             <h2 className="font-display text-lg font-bold text-[#3E2A20]">
-              1. Delivery or Self Pickup
+              {t('checkout.step1')}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {settings?.deliveryEnabled !== false && (
@@ -290,10 +292,10 @@ export default function CheckoutPage() {
                 >
                   <div className="flex items-center gap-2 font-semibold text-sm text-[#3E2A20]">
                     <Truck className="w-4 h-4 text-[#C86D44]" />
-                    Home Delivery (By Owner)
+                    {t('cart.homeDelivery')}
                   </div>
                   <p className="text-xs text-[#6E5649] mt-1">
-                    Delivered personally to your apartment flat.
+                    {t('cart.personallyDelivered')}
                   </p>
                 </button>
               )}
@@ -310,10 +312,10 @@ export default function CheckoutPage() {
                 >
                   <div className="flex items-center gap-2 font-semibold text-sm text-[#3E2A20]">
                     <Home className="w-4 h-4 text-[#C86D44]" />
-                    Self Pickup
+                    {t('cart.selfPickup')}
                   </div>
                   <p className="text-xs text-[#6E5649] mt-1">
-                    Collect directly from our kitchen flat.
+                    {t('cart.collectKitchen')}
                   </p>
                 </button>
               )}
@@ -321,11 +323,11 @@ export default function CheckoutPage() {
 
             {fulfillmentType === 'delivery' ? (
               <div className="bg-[#EBF2EC] border border-[#C5DEC8] rounded-xl px-4 py-3 text-xs sm:text-sm text-[#2F4F34] font-medium">
-                Your order will be personally delivered by us within our apartment community.
+                {t('checkout.deliveryMsg')}
               </div>
             ) : (
               <div className="bg-[#F2EBE1] border border-[#E6DACB] rounded-xl px-4 py-3 text-xs sm:text-sm text-[#3E2A20]">
-                <strong>Pickup Location:</strong>{' '}
+                <strong>{t('checkout.pickupLocation')}</strong>{' '}
                 {settings?.pickupLocation || settings?.address}
               </div>
             )}
@@ -334,13 +336,13 @@ export default function CheckoutPage() {
           {/* 2. Resident Details */}
           <div className="bg-white border border-[#E6DACB] rounded-2xl p-5 sm:p-6 space-y-4">
             <h2 className="font-display text-lg font-bold text-[#3E2A20]">
-              2. Your Details
+              {t('checkout.step2')}
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-[#5C4033] mb-1">
-                  Full Name *
+                  {t('checkout.fullName')}
                 </label>
                 <input
                   {...register('name')}
@@ -354,7 +356,7 @@ export default function CheckoutPage() {
 
               <div>
                 <label className="block text-xs font-semibold text-[#5C4033] mb-1">
-                  Mobile Number (WhatsApp / Call) *
+                  {t('checkout.mobile')}
                 </label>
                 <input
                   {...register('phone')}
@@ -371,7 +373,7 @@ export default function CheckoutPage() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
                 <div>
                   <label className="block text-xs font-semibold text-[#5C4033] mb-1">
-                    Apartment Community *
+                    {t('checkout.apartment')}
                   </label>
                   <select
                     {...register('apartment')}
@@ -387,7 +389,7 @@ export default function CheckoutPage() {
 
                 <div>
                   <label className="block text-xs font-semibold text-[#5C4033] mb-1">
-                    Tower / Block *
+                    {t('checkout.tower')}
                   </label>
                   <select
                     {...register('tower')}
@@ -403,7 +405,7 @@ export default function CheckoutPage() {
 
                 <div>
                   <label className="block text-xs font-semibold text-[#5C4033] mb-1">
-                    Flat Number *
+                    {t('checkout.flat')}
                   </label>
                   <input
                     {...register('flatNumber')}
@@ -418,7 +420,7 @@ export default function CheckoutPage() {
           {/* 3. Schedule Date & Time */}
           <div className="bg-white border border-[#E6DACB] rounded-2xl p-5 sm:p-6 space-y-4">
             <h2 className="font-display text-lg font-bold text-[#3E2A20]">
-              3. Preferred {fulfillmentType === 'delivery' ? 'Delivery' : 'Pickup'} Date &amp; Time
+              {t('checkout.step3')}
             </h2>
 
             {(earliestInfo.maxAdvanceDays > 0 || maxAdvanceDays > 0) && (
@@ -436,7 +438,7 @@ export default function CheckoutPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-[#5C4033] mb-1">
-                  {fulfillmentType === 'delivery' ? 'Delivery Date' : 'Pickup Date'} *
+                  {t('checkout.date')}
                 </label>
                 <input
                   type="date"
@@ -453,7 +455,7 @@ export default function CheckoutPage() {
 
               <div>
                 <label className="block text-xs font-semibold text-[#5C4033] mb-1">
-                  Preferred Time Slot *
+                  {t('checkout.slot')}
                 </label>
                 <select
                   {...register('timeSlot')}
@@ -473,7 +475,7 @@ export default function CheckoutPage() {
 
             <div>
               <label className="block text-xs font-semibold text-[#5C4033] mb-1">
-                Special Instructions (spice level, doorbell note, gift note, etc.)
+                {t('checkout.instructions')}
               </label>
               <textarea
                 rows={2}
@@ -487,7 +489,7 @@ export default function CheckoutPage() {
           {/* 4. Payment Method */}
           <div className="bg-white border border-[#E6DACB] rounded-2xl p-5 sm:p-6 space-y-4">
             <h2 className="font-display text-lg font-bold text-[#3E2A20]">
-              4. Payment Method
+              {t('checkout.step4')}
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -589,15 +591,15 @@ export default function CheckoutPage() {
 
           <div className="border-t border-[#E6DACB] pt-4 space-y-2 text-sm">
             <div className="flex justify-between text-[#5C4033]">
-              <span>Subtotal</span>
+              <span>{t('cart.subtotal')}</span>
               <span>{formatCurrency(subtotal)}</span>
             </div>
             <div className="flex justify-between text-[#5C4033]">
-              <span>{fulfillmentType === 'delivery' ? 'Community Delivery' : 'Self Pickup'}</span>
-              <span>{deliveryCharge > 0 ? formatCurrency(deliveryCharge) : 'Free'}</span>
+              <span>{fulfillmentType === 'delivery' ? t('cart.homeDelivery') : t('cart.selfPickup')}</span>
+              <span>{deliveryCharge > 0 ? formatCurrency(deliveryCharge) : t('cart.free')}</span>
             </div>
             <div className="flex justify-between text-lg font-bold text-[#3E2A20] pt-2 border-t border-[#F2EBE1]">
-              <span>Total Payable</span>
+              <span>{t('checkout.totalPayable')}</span>
               <span className="text-[#C86D44]">{formatCurrency(totalAmount)}</span>
             </div>
           </div>
@@ -608,7 +610,7 @@ export default function CheckoutPage() {
             className="w-full py-4 rounded-2xl bg-[#C86D44] hover:bg-[#A95430] disabled:opacity-50 text-white font-semibold text-base flex items-center justify-center gap-2 shadow-sm cursor-pointer transition-colors"
           >
             <CheckCircle2 className="w-5 h-5" />
-            {submitting ? 'Placing Order...' : `Place Order • ${formatCurrency(totalAmount)}`}
+            {submitting ? t('checkout.placing') : `${t('checkout.placeOrder')} • ${formatCurrency(totalAmount)}`}
           </button>
 
           <p className="text-[11px] text-center text-[#6E5649] flex items-center justify-center gap-1">

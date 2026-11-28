@@ -11,6 +11,7 @@ import {
 } from 'recharts';
 import { Download } from 'lucide-react';
 import api from '../services/api';
+import { useLanguage } from '../context/LanguageContext';
 import { formatCurrency, todayDateStr } from '../utils/formatters';
 
 function thirtyDaysAgo() {
@@ -22,6 +23,7 @@ function thirtyDaysAgo() {
 }
 
 export default function AdminReportsPage() {
+  const { t } = useLanguage();
   const [startDate, setStartDate] = useState(thirtyDaysAgo());
   const [endDate, setEndDate] = useState(todayDateStr());
   const [report, setReport] = useState(null);
@@ -66,7 +68,7 @@ export default function AdminReportsPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3E2A20]">
-            Kitchen Reports
+            {t('admin.reportsTitle')}
           </h1>
           <p className="text-sm text-[#6E5649]">
             Sales, revenue collection, and top dishes across any date range.

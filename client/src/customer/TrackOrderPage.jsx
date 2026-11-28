@@ -9,6 +9,7 @@ import {
   Upload,
 } from 'lucide-react';
 import api from '../services/api';
+import { useLanguage } from '../context/LanguageContext';
 import OrderTimeline from '../components/OrderTimeline';
 import UpiPaymentBox from '../components/UpiPaymentBox';
 import { OrderStatusBadge, PaymentStatusBadge } from '../components/StatusBadge';
@@ -21,6 +22,7 @@ import {
 } from '../utils/formatters';
 
 export default function TrackOrderPage() {
+  const { t } = useLanguage();
   const [searchParams] = useSearchParams();
   const [orderId, setOrderId] = useState(searchParams.get('orderId') || '');
   const [phone, setPhone] = useState(searchParams.get('phone') || '');
@@ -117,10 +119,10 @@ export default function TrackOrderPage() {
           <PackageSearch className="w-6 h-6" />
         </div>
         <h1 className="font-display text-3xl font-bold text-[#3E2A20]">
-          Track Your Order
+          {t('track.title')}
         </h1>
         <p className="text-sm text-[#6E5649]">
-          Enter your Order ID and mobile number to see live kitchen &amp; delivery updates.
+          {t('track.sub')}
         </p>
       </div>
 
@@ -148,7 +150,7 @@ export default function TrackOrderPage() {
           className="px-6 py-2.5 rounded-xl bg-[#C86D44] hover:bg-[#A95430] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
         >
           <Search className="w-4 h-4" />
-          {loading ? 'Searching...' : 'Track'}
+          {loading ? t('track.searching') : t('track.btn')}
         </button>
       </form>
 

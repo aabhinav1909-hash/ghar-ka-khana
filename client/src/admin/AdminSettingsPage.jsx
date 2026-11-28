@@ -4,6 +4,7 @@ import { Lock, Save, Upload, UserCog } from 'lucide-react';
 import api from '../services/api';
 import { useSettings } from '../context/SettingsContext';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 
 const DAYS_OF_WEEK = [
   { id: 0, label: 'Sun' },
@@ -18,6 +19,7 @@ const DAYS_OF_WEEK = [
 export default function AdminSettingsPage() {
   const { refreshSettings } = useSettings();
   const { admin, refreshProfile } = useAuth();
+  const { t } = useLanguage();
   const [form, setForm] = useState(null);
   const [saving, setSaving] = useState(false);
 
@@ -161,7 +163,7 @@ export default function AdminSettingsPage() {
     <div className="space-y-8 max-w-4xl">
       <div>
         <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3E2A20]">
-          Business Settings
+          {t('admin.settingsTitle')}
         </h1>
         <p className="text-sm text-[#6E5649]">
           Configure your home kitchen profile, UPI details, apartment service area, slots, and holidays.

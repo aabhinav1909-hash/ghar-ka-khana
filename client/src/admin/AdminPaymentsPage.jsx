@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { CheckCircle2, CreditCard, ExternalLink } from 'lucide-react';
 import api, { resolveImageUrl } from '../services/api';
+import { useLanguage } from '../context/LanguageContext';
 import { PaymentStatusBadge } from '../components/StatusBadge';
 import {
   PAYMENT_METHOD_LABELS,
@@ -10,6 +11,7 @@ import {
 } from '../utils/formatters';
 
 export default function AdminPaymentsPage() {
+  const { t } = useLanguage();
   const [orders, setOrders] = useState([]);
   const [filter, setFilter] = useState('All');
   const [loading, setLoading] = useState(true);
@@ -59,7 +61,7 @@ export default function AdminPaymentsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3E2A20]">
-          Payments &amp; UPI Verification
+          {t('admin.paymentsTitle')}
         </h1>
         <p className="text-sm text-[#6E5649]">
           Track paid vs unpaid orders and manually verify UPI UTR references or screenshots.

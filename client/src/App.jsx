@@ -3,6 +3,7 @@ import { Toaster } from 'react-hot-toast';
 import { SettingsProvider } from './context/SettingsContext';
 import { CartProvider } from './context/CartContext';
 import { AuthProvider } from './context/AuthContext';
+import { LanguageProvider } from './context/LanguageContext';
 import CustomerLayout from './layouts/CustomerLayout';
 import AdminLayout from './layouts/AdminLayout';
 import ProtectedAdminRoute from './components/ProtectedAdminRoute';
@@ -33,9 +34,10 @@ import AdminSettingsPage from './admin/AdminSettingsPage';
 export default function App() {
   return (
     <BrowserRouter>
-      <SettingsProvider>
-        <AuthProvider>
-          <CartProvider>
+      <LanguageProvider>
+        <SettingsProvider>
+          <AuthProvider>
+            <CartProvider>
             <Toaster
               position="top-right"
               toastOptions={{
@@ -88,6 +90,7 @@ export default function App() {
           </CartProvider>
         </AuthProvider>
       </SettingsProvider>
+      </LanguageProvider>
     </BrowserRouter>
   );
 }

@@ -13,6 +13,8 @@ import {
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useSettings } from '../context/SettingsContext';
+import { useLanguage } from '../context/LanguageContext';
+import LanguageToggle from '../components/LanguageToggle';
 import { buildWhatsAppUrl, buildTelUrl } from '../utils/formatters';
 import { resolveImageUrl } from '../services/api';
 
@@ -20,6 +22,7 @@ export default function CustomerLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { itemCount } = useCart();
   const { settings } = useSettings();
+  const { t } = useLanguage();
 
   const businessName = settings?.businessName || 'Ghar Ka Khana';
   const whatsappUrl = buildWhatsAppUrl(
@@ -74,24 +77,25 @@ export default function CustomerLayout() {
                 {businessName}
               </span>
               <span className="text-[11px] text-[#6E5649] hidden sm:block truncate">
-                {settings?.apartmentName || 'Apartment Home Kitchen'}
+                {settings?.apartmentName || t('nav.apartmentKitchen')}
               </span>
             </div>
           </Link>
 
           <nav className="hidden md:flex items-center gap-7">
             <NavLink to="/" end className={navLinkClass}>
-              Home
+              {t('nav.home')}
             </NavLink>
             <NavLink to="/products" className={navLinkClass}>
-              Menu & Products
+              {t('nav.menu')}
             </NavLink>
             <NavLink to="/track" className={navLinkClass}>
-              Track Order
+              {t('nav.track')}
             </NavLink>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
+            <LanguageToggle compact />
             {whatsappUrl !== '#' && (
               <a
                 href={whatsappUrl}
@@ -100,7 +104,7 @@ export default function CustomerLayout() {
                 className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#EBF2EC] text-[#355E3B] hover:bg-[#dce9de] transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
-                WhatsApp
+                {t('nav.whatsapp')}
               </a>
             )}
 
@@ -109,7 +113,7 @@ export default function CustomerLayout() {
               className="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#3E2A20] hover:bg-[#5C4033] text-[#FAF7F2] text-sm font-semibold transition-colors"
             >
               <ShoppingBag className="w-4 h-4" />
-              <span className="hidden sm:inline">Basket</span>
+              <span className="hidden sm:inline">{t('nav.basket')}</span>
               {itemCount > 0 && (
                 <span className="px-1.5 py-0.5 rounded-full bg-[#C86D44] text-white text-[11px] font-bold leading-none">
                   {itemCount}
@@ -136,14 +140,14 @@ export default function CustomerLayout() {
               onClick={() => setMobileOpen(false)}
               className="block py-1.5 text-sm font-medium text-[#3E2A20]"
             >
-              Home
+              {t('nav.home')}
             </Link>
             <Link
               to="/products"
               onClick={() => setMobileOpen(false)}
               className="block py-1.5 text-sm font-medium text-[#3E2A20]"
             >
-              Menu & Products
+              {t('nav.menu')}
             </Link>
             <Link
               to="/track"
@@ -151,7 +155,7 @@ export default function CustomerLayout() {
               className="flex items-center gap-2 py-1.5 text-sm font-medium text-[#3E2A20]"
             >
               <PackageSearch className="w-4 h-4" />
-              Track Order
+              {t('nav.track')}
             </Link>
             {whatsappUrl !== '#' && (
               <a
@@ -161,7 +165,7 @@ export default function CustomerLayout() {
                 className="inline-flex items-center gap-2 py-1.5 text-sm font-semibold text-[#355E3B]"
               >
                 <MessageCircle className="w-4 h-4" />
-                Chat on WhatsApp
+                {t('nav.chatWhatsapp')}
               </a>
             )}
           </div>
@@ -190,35 +194,35 @@ export default function CustomerLayout() {
 
           <div className="space-y-2 text-sm">
             <h4 className="font-display font-semibold text-white text-base mb-2">
-              Quick Links
+              {t('nav.quickLinks')}
             </h4>
             <div>
               <Link to="/products" className="text-[#E6DACB] hover:text-white">
-                Browse Homemade Menu
+                {t('nav.browseMenu')}
               </Link>
             </div>
             <div>
               <Link to="/cart" className="text-[#E6DACB] hover:text-white">
-                Your Basket
+                {t('nav.yourBasket')}
               </Link>
             </div>
             <div>
               <Link to="/track" className="text-[#E6DACB] hover:text-white">
-                Track Your Order
+                {t('nav.trackYourOrder')}
               </Link>
             </div>
             <div>
               <Link to="/admin/login" className="text-[#E6DACB]/75 hover:text-white text-xs">
-                Kitchen Owner Dashboard
+                {t('nav.ownerLogin')}
               </Link>
             </div>
           </div>
 
           <div className="space-y-2 text-sm">
             <h4 className="font-display font-semibold text-white text-base mb-2">
-              Community & Hours
+              {t('nav.communityHours')}
             </h4>
-            <p className="text-[#E6DACB]">{settings?.address || 'Apartment Home Kitchen'}</p>
+            <p className="text-[#E6DACB]">{settings?.address || t('nav.apartmentKitchen')}</p>
             <p className="text-[#E6DACB]">{settings?.businessHours || '8:30 AM – 8:30 PM'}</p>
             <div className="flex flex-wrap gap-3 pt-2">
               {settings?.phone && (
@@ -230,20 +234,22 @@ export default function CustomerLayout() {
                   {settings.phone}
                 </a>
               )}
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#5E7A61] hover:bg-[#4c654f] text-white"
-              >
-                <MessageCircle className="w-3.5 h-3.5" />
-                WhatsApp Us
-              </a>
+              {whatsappUrl !== '#' && (
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#5E7A61] hover:bg-[#4c654f] text-white"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  {t('nav.whatsappUs')}
+                </a>
+              )}
             </div>
           </div>
         </div>
         <div className="border-t border-white/10 py-4 text-center text-xs text-[#E6DACB]/75 px-4">
-          © {new Date().getFullYear()} {businessName} • Personally prepared & delivered within our apartment community.
+          © {new Date().getFullYear()} {businessName} • {t('nav.footerTag')}
         </div>
       </footer>
     </div>

@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import api, { resolveImageUrl } from '../services/api';
+import { useLanguage } from '../context/LanguageContext';
 import { FALLBACK_FOOD_IMG, formatCurrency } from '../utils/formatters';
 
 const EMPTY_FORM = {
@@ -36,6 +37,7 @@ const EMPTY_FORM = {
 };
 
 export default function AdminProductsPage() {
+  const { t } = useLanguage();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -204,7 +206,7 @@ export default function AdminProductsPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3E2A20]">
-            Products &amp; Menu
+            {t('admin.productsTitle')}
           </h1>
           <p className="text-sm text-[#6E5649]">
             Manage dishes, pricing, advance-order days, and daily batch limits.

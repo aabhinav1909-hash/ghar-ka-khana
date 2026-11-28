@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import api from '../services/api';
 import { useSettings } from '../context/SettingsContext';
+import { useLanguage } from '../context/LanguageContext';
 import UpiPaymentBox from '../components/UpiPaymentBox';
 import { OrderStatusBadge, PaymentStatusBadge } from '../components/StatusBadge';
 import {
@@ -22,6 +23,7 @@ export default function OrderConfirmationPage() {
   const { orderId } = useParams();
   const { state } = useLocation();
   const { settings } = useSettings();
+  const { t } = useLanguage();
   const [order, setOrder] = useState(state?.order || null);
 
   useEffect(() => {
@@ -49,10 +51,10 @@ export default function OrderConfirmationPage() {
           <CheckCircle2 className="w-8 h-8" />
         </div>
         <h1 className="font-display text-3xl font-bold text-[#3E2A20]">
-          Thank You! Order Received
+          {t('confirm.title')}
         </h1>
         <p className="text-sm text-[#6E5649]">
-          Save your Order ID below to track preparation and delivery status anytime.
+          {t('confirm.sub')}
         </p>
         <div className="inline-block px-5 py-2.5 rounded-2xl bg-[#F2EBE1] border border-[#E6DACB] font-mono text-lg font-bold text-[#3E2A20]">
           {orderId}
