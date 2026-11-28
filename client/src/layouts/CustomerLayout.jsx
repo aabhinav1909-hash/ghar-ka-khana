@@ -92,15 +92,17 @@ export default function CustomerLayout() {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#EBF2EC] text-[#355E3B] hover:bg-[#dce9de] transition-colors"
-            >
-              <MessageCircle className="w-4 h-4" />
-              WhatsApp
-            </a>
+            {whatsappUrl !== '#' && (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#EBF2EC] text-[#355E3B] hover:bg-[#dce9de] transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                WhatsApp
+              </a>
+            )}
 
             <Link
               to="/cart"
@@ -151,15 +153,17 @@ export default function CustomerLayout() {
               <PackageSearch className="w-4 h-4" />
               Track Order
             </Link>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 py-1.5 text-sm font-semibold text-[#355E3B]"
-            >
-              <MessageCircle className="w-4 h-4" />
-              Chat on WhatsApp
-            </a>
+            {whatsappUrl !== '#' && (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 py-1.5 text-sm font-semibold text-[#355E3B]"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Chat on WhatsApp
+              </a>
+            )}
           </div>
         )}
       </header>

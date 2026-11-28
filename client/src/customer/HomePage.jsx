@@ -86,15 +86,17 @@ export default function HomePage() {
               >
                 Track Your Order
               </Link>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-[#EBF2EC] hover:bg-[#dbe8dd] text-[#355E3B] font-semibold text-sm sm:text-base transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" />
-                WhatsApp Kitchen
-              </a>
+              {whatsappUrl !== '#' && (
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-[#EBF2EC] hover:bg-[#dbe8dd] text-[#355E3B] font-semibold text-sm sm:text-base transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  WhatsApp Kitchen
+                </a>
+              )}
             </div>
 
             <div className="flex flex-wrap gap-6 pt-3 text-xs sm:text-sm text-[#6E5649]">
