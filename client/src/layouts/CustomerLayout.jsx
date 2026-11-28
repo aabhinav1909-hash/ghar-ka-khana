@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import {
   ChefHat,
+  Lock,
   Menu,
   MessageCircle,
   PackageSearch,
@@ -92,6 +93,12 @@ export default function CustomerLayout() {
             <NavLink to="/track" className={navLinkClass}>
               {t('nav.track')}
             </NavLink>
+            <NavLink to="/admin/login" className={navLinkClass}>
+              <span className="inline-flex items-center gap-1">
+                <Lock className="w-3.5 h-3.5 text-[#C86D44]" />
+                {t('nav.ownerLogin')}
+              </span>
+            </NavLink>
           </nav>
 
           <div className="flex items-center gap-2">
@@ -157,6 +164,14 @@ export default function CustomerLayout() {
               <PackageSearch className="w-4 h-4" />
               {t('nav.track')}
             </Link>
+            <Link
+              to="/admin/login"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center gap-2 py-1.5 text-sm font-semibold text-[#C86D44]"
+            >
+              <Lock className="w-4 h-4" />
+              {t('nav.ownerLogin')}
+            </Link>
             {whatsappUrl !== '#' && (
               <a
                 href={whatsappUrl}
@@ -211,8 +226,12 @@ export default function CustomerLayout() {
                 {t('nav.trackYourOrder')}
               </Link>
             </div>
-            <div>
-              <Link to="/admin/login" className="text-[#E6DACB]/75 hover:text-white text-xs">
+            <div className="pt-2">
+              <Link
+                to="/admin/login"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#C86D44] hover:bg-[#A95430] text-white text-xs font-semibold transition-colors shadow-xs"
+              >
+                <Lock className="w-3.5 h-3.5" />
                 {t('nav.ownerLogin')}
               </Link>
             </div>
